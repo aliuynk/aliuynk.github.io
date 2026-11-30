@@ -1,0 +1,69 @@
+name: Autonomous B2B Traffic & IndexNow Radar
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 8 * * 1,4'
+permissions:
+  contents: write
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          node -e '
+            const fs = require("node:fs");
+            const daysLeft = Math.max(0, Math.ceil((Date.parse("2027-01-01T00:00:00Z") - Date.now()) / 86400000));
+            const today = new Date().toISOString().slice(0, 10);
+            (async () => {
+              const regResp = await fetch("https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.aliuynk");
+              const regData = await regResp.json();
+              const activeMcps = (regData.servers || [])
+                .filter(s => s._meta?.["io.modelcontextprotocol.registry/official"]?.status === "active")
+                .map(s => s.server.name);
+              const urls = [
+                "https://aliuynk.github.io/",
+                "https://aliuynk.github.io/mcp-agent-security-scanner/",
+                "https://aliuynk.github.io/mcp-agent-security-scanner/mcp-tool-poisoning-guide.html",
+                "https://aliuynk.github.io/google-custom-search-2027-migration/",
+                "https://aliuynk.github.io/google-custom-search-2027-migration/alternatives-benchmark.html",
+                "https://aliuynk.github.io/promptshield/",
+                "https://aliuynk.github.io/accessiaudit/",
+                "https://aliuynk.github.io/accessiaudit/bfsg-shopify-checklist.html",
+                "https://aliuynk.github.io/stepsnap/",
+                "https://aliuynk.github.io/stepsnap/privacy.html",
+                "https://aliuynk.github.io/biocatalyst-2027/",
+                "https://aliuynk.github.io/hookmatrix/",
+                "https://aliuynk.github.io/hookmatrix/demo-clips/hook-1-stop-scrolling.mp4"
+              ];
+              const idxRes = await fetch("https://api.indexnow.org/indexnow", {
+                method: "POST",
+                headers: { "Content-Type": "application/json; charset=utf-8" },
+                body: JSON.stringify({
+                  host: "aliuynk.github.io",
+                  key: "8f3c9d1e4a7b2065c8e1d4f7a2b5093e",
+                  keyLocation: "https://aliuynk.github.io/8f3c9d1e4a7b2065c8e1d4f7a2b5093e.txt",
+                  urlList: urls
+                })
+              });
+              fs.writeFileSync("radar-status.json", JSON.stringify({
+                updatedAt: new Date().toISOString(),
+                daysUntilGoogleCseShutdown: daysLeft,
+                activeOfficialMcpServers: activeMcps,
+                indexNowStatus: idxRes.status
+              }, null, 2) + "\n");
+              if (fs.existsSync("sitemap.xml")) {
+                const sm = fs.readFileSync("sitemap.xml", "utf8").replace(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g, "<lastmod>" + today + "</lastmod>");
+                fs.writeFileSync("sitemap.xml", sm);
+              }
+              console.log("Radar synced:", { daysLeft, activeMcps, indexNowStatus: idxRes.status });
+            })();
+          '
+      - run: |
+          git config user.name "aliuynk"
+          git config user.email "ali.uyanik6@gmail.com"
+          git add radar-status.json sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh live radar-status.json and sitemap lastmod"
+            git push
+          fi

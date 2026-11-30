@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>Custom Search Shutdown Check — Textgain (textgain/grasp)</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#f8fafc; --surf:#ffffff; --fg:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#2563eb;
+      @media (prefers-color-scheme: dark) { --bg:#0b1120; --surf:#131c31; --fg:#f8fafc; --muted:#94a3b8; --border:#283548; --accent:#60a5fa; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; padding:36px 20px; line-height:1.55; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .card { background:var(--surf); border:1px solid var(--border); border-radius:12px; padding:20px; margin:16px 0; }
+    pre { background:#020617; color:#e2e8f0; padding:14px; border-radius:8px; overflow-x:auto; font-size:13px; }
+    .btn { display:inline-block; background:#2563eb; color:#fff; padding:11px 18px; border-radius:9px; text-decoration:none; font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Google Custom Search JSON API Deprecation Check: Textgain</h1>
+    <p style="color:var(--muted)">Prepared for <strong>textgain/grasp</strong> &bull; File: <code>grasp.py</code> (Line 4804)</p>
+    <div class="card">
+      <h2>1. Live Hardcoded Endpoint Found</h2>
+      <p>Google's <code>customsearch/v1</code> JSON API shuts down permanently on <strong>January 1, 2027</strong> (returning HTTP 410). Your file <code>grasp.py</code> calls it directly here:</p>
+      <pre><code>4802:     &quot;&quot;&quot;
+4803:     if 0 &lt; page &lt;= 10:
+4804:         r  = &#39;https://www.googleapis.com/customsearch/v1&#39; # https://console.developers.google.com
+4805:         r += &#39;?cx=000579440470800426354:6r3pb8h1s3m&#39;      # https://cse.google.com
+4806:         r += &#39;&amp;key=%s&#39; % (key or keys[&#39;Google&#39;])
+4807:         r += &#39;&amp;q=%s&#39;
+4808:         r += &#39;&amp;lr=lang_%s&#39;</code></pre>
+      <p><a href="https://github.com/textgain/grasp/blob/c27579107bca081c8f464814b3c8e34bbe010088/grasp.py" target="_blank" rel="noopener noreferrer">View exact source on GitHub &rarr;</a></p>
+    </div>
+    <div class="card">
+      <h2>2. Free 1-Line Prep Refactor</h2>
+      <p>Before changing providers, swap the literal string to an environment variable so you don't rewrite downstream response parsing:</p>
+      <pre><code># 1) Free 1-line prep so switching endpoints requires zero deploy edits later:
+import os
+CSE_ENDPOINT = os.getenv(&quot;CSE_BASE_URL&quot;, &quot;https://www.googleapis.com/customsearch/v1&quot;)
+# Replace hardcoded URL in grasp.py (line 4804) with CSE_ENDPOINT</code></pre>
+    </div>
+    <div class="card">
+      <h2>3. Drop-In Self-Hosted Proxy ($29 One-Time, Zero Subscriptions)</h2>
+      <p>If your team wants to keep the exact <code>items[].{title, link, snippet}</code> &amp; <code>searchInformation</code> JSON contract without modifying downstream parsers, our <strong>CSE-Rescue 2027 Kit</strong> includes ready Cloudflare Worker, Python Flask/FastAPI shim, and Node proxy adapters (~$0.40/1k queries instead of Google's $5/1k).</p>
+      <a class="btn" href="https://tomris.gumroad.com/l/mnbuas" target="_blank" rel="noopener noreferrer">Get CSE-Rescue 2027 Drop-In Kit ($29 Once)</a>
+    </div>
+  </div>
+</body>
+</html>

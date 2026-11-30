@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /audits/
+Allow: /
+
+Sitemap: https://aliuynk.github.io/sitemap.xml

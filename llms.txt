@@ -1,0 +1,10 @@
+# Ali Uyanik — Video Ad Batching, Empirical B2B Datasets & Compliance Tools
+- HookMatrix Studio Pro ($39 Batch Hook x Body x CTA Video Ad Multiplier + FFmpeg Turbo): https://aliuynk.github.io/hookmatrix/ | https://tomris.gumroad.com/l/hookmatrix
+- BioCatalyst 2027 ($79 Empirical 1,132 Phase 2/3 Trials x openFDA x DNS MX CSV): https://aliuynk.github.io/biocatalyst-2027/ | https://tomris.gumroad.com/l/biocatalyst-2027
+- SiteFix 2027 ($95 Done-For-You 24h BFSG/EAA Fix): https://tomris.gumroad.com/l/cprhm
+- io.github.aliuynk/agentshield-mcp: https://aliuynk.github.io/mcp-agent-security-scanner/ | https://tomris.gumroad.com/l/exdye
+- io.github.aliuynk/customsearch-migration-mcp: https://aliuynk.github.io/google-custom-search-2027-migration/alternatives-benchmark.html | https://tomris.gumroad.com/l/mnbuas
+- io.github.aliuynk/eaa-wcag-auditor-mcp: https://aliuynk.github.io/accessiaudit/bfsg-shopify-checklist.html | https://chromewebstore.google.com/detail/accessiaudit-wcag-22-eaa/aenkalllhmcjdjofklbahkkpfafajdoo | https://tomris.gumroad.com/l/mhcxrp
+- SiteFix 2027 ($95 Done-For-You 24h BFSG/EAA Fix): https://tomris.gumroad.com/l/cprhm
+- PromptShield Pro ($14 Chrome Extension): https://chromewebstore.google.com/detail/promptshield-local-ai-pri/nhhlmedjdfjkddbdhdhbmdnkhckgnmli | https://tomris.gumroad.com/l/jctrzd
+- StepSnap Pro ($24 Local SOP & Bug Repro Chrome Extension): https://aliuynk.github.io/stepsnap/ | https://tomris.gumroad.com/l/stepsnap | https://github.com/aliuynk/stepsnap
