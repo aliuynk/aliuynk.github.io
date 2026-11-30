@@ -14,28 +14,29 @@
     .wrap { max-width: 860px; margin: 0 auto; }
     .card { background:var(--surf); border:1px solid var(--border); border-radius:12px; padding:20px; margin:16px 0; }
     img.shot { width:100%; height:auto; border-radius:8px; border:1px solid var(--border); margin-top:10px; }
-    pre { background:#020617; color:#e2e8f0; padding:14px; border-radius:8px; overflow-x:auto; font-size:13px; }
+    pre { background:#020617; color:#e2e8f0; padding:14px; border-radius:8px; overflow-x:auto; font-size:13px; white-space:pre-wrap; word-break:break-word; }
     .btn { display:inline-block; background:#2563eb; color:#fff; padding:11px 18px; border-radius:9px; text-decoration:none; font-weight:700; }
+    .muted { color:var(--muted); font-size:14px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <h1>EU EAA / WCAG 2.2 Accessibility Check: Content Beauty &amp; Wellbeing</h1>
-    <p style="color:var(--muted)">https://www.contentbeautywellbeing.com (UK / EU Shipping) &bull; 2 concrete DOM findings</p>
+    <p class="muted">https://www.contentbeautywellbeing.com (UK / EU Shipping — EU EAA) &bull; 2 concrete DOM findings</p>
     <div class="card"><h2>Inspected Live Storefront Capture</h2><img class="shot" src="./live-site.png" alt="Content Beauty &amp; Wellbeing homepage screenshot"></div>
     <div class="card">
       <h2>1. Concrete Accessibility Findings</h2>
-      <ul><li><strong>WCAG 2.4.4 / 4.1.2 Unlabeled Icon Links (Level A):</strong> 1 icon-only &lt;a&gt; link(s) omit aria-label and visible link text.</li><li><strong>WCAG 1.3.1 Heading Hierarchy (Level A):</strong> Skipped heading level detected (&lt;h2&gt; directly followed by &lt;h4&gt;).</li></ul>
-      <pre><code>&lt;a href=&quot;/collections/evolve&quot; class=&quot;slideshow__slide-content-link&quot; tabindex=&quot;-1&quot;&gt;&lt;/a&gt;</code></pre>
+      <ul><li><strong>WCAG 2.4.4 / 4.1.2 Unlabeled Icon Links (Level A):</strong> 1 icon-only &lt;a&gt; link omits both aria-label and visible link text.</li><li><strong>WCAG 1.3.1 Heading Hierarchy (Level A):</strong> Skipped heading level detected (&lt;h2&gt; directly followed by &lt;h4&gt;).</li></ul>
+      <pre><code>&lt;a href=&quot;/collections/evolve&quot; class=&quot;slideshow__slide-content-link&quot; tabindex=&quot;-1&quot;&gt;...&lt;/a&gt;</code></pre>
     </div>
     <div class="card">
       <h2>2. Free Copy-Paste Fix #1</h2>
-      <pre><code>&lt;!-- Add explicit alt text / aria-label on controls detected on https://www.contentbeautywellbeing.com --&gt;
-&lt;a href=&quot;/collections/evolve&quot; class=&quot;slideshow__slide-content-link&quot; tabindex=&quot;-1&quot;&gt;&lt;/a&gt;</code></pre>
+      <pre><code>&lt;!-- Concrete DOM element on https://www.contentbeautywellbeing.com with accessible fix --&gt;
+&lt;a aria-label=&quot;Open linked page&quot; href=&quot;/collections/evolve&quot; class=&quot;slideshow__slide-content-link&quot; tabindex=&quot;-1&quot;&gt;...&lt;/a&gt;</code></pre>
     </div>
     <div class="card">
       <h2>3. Full 24h Theme Remediation + EU EAA Audit PDF ($95 Flat)</h2>
-      <p>I patch every flagged button, contrast ratio, and missing alt/label directly for your live theme with an EU EAA / BFSG verification PDF.</p>
+      <p>I patch every flagged icon button, form label, contrast issue, and missing alt text directly for your live theme within 24 hours, including an EU EAA / BFSG verification PDF.</p>
       <a class="btn" href="https://tomris.gumroad.com/l/cprhm" target="_blank" rel="noopener noreferrer">Book Full Theme Fix ($95 Flat)</a>
     </div>
   </div>

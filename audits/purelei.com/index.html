@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>BFSG / WCAG 2.2 Kurzcheck — PURELEI</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#f8fafc; --surf:#ffffff; --fg:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#2563eb;
+      @media (prefers-color-scheme: dark) { --bg:#0b1120; --surf:#131c31; --fg:#f8fafc; --muted:#94a3b8; --border:#283548; --accent:#60a5fa; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; padding:36px 20px; line-height:1.55; }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .card { background:var(--surf); border:1px solid var(--border); border-radius:12px; padding:20px; margin:16px 0; }
+    img.shot { width:100%; height:auto; border-radius:8px; border:1px solid var(--border); margin-top:10px; }
+    pre { background:#020617; color:#e2e8f0; padding:14px; border-radius:8px; overflow-x:auto; font-size:13px; white-space:pre-wrap; word-break:break-word; }
+    .btn { display:inline-block; background:#2563eb; color:#fff; padding:11px 18px; border-radius:9px; text-decoration:none; font-weight:700; }
+    .muted { color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>BFSG / Barrierefreiheit Kurzcheck: PURELEI</h1>
+    <p class="muted">https://purelei.com (Deutschland — BFSG) &bull; 2 konkrete DOM-Befunde</p>
+    <div class="card"><h2>Geprüfte Startseite (Live-Aufnahme)</h2><img class="shot" src="./live-site.png" alt="PURELEI homepage screenshot"></div>
+    <div class="card">
+      <h2>1. Konkrete Befunde im HTML</h2>
+      <ul><li><strong>WCAG 2.4.4 / 4.1.2 Unbeschriftete Icon-Links (Stufe A):</strong> 3 reine Icon-Links (&lt;a&gt; ohne sichtbaren Text) besitzen kein aria-label.</li><li><strong>WCAG 1.3.1 / 3.3.2 Formularbeschriftung (Stufe A):</strong> 19 sichtbare Eingabefelder (&lt;input&gt;) nutzen nur placeholder statt &lt;label&gt; oder aria-label.</li></ul>
+      <pre><code>&lt;a class=&quot;hero-banner__link&quot; href=&quot;/collections/november-sale&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;...&lt;/a&gt;</code></pre>
+    </div>
+    <div class="card">
+      <h2>2. Kostenloser Sofort-Fix zum Kopieren</h2>
+      <pre><code>&lt;!-- Konkretes Element auf https://purelei.com inkl. Barrierefreiheits-Korrektur --&gt;
+&lt;a aria-label=&quot;Zur verlinkten Seite wechseln&quot; class=&quot;hero-banner__link&quot; href=&quot;/collections/november-sale&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;...&lt;/a&gt;</code></pre>
+    </div>
+    <div class="card">
+      <h2>3. Komplette Behebung + BFSG-Prüfprotokoll ($95 Festpreis)</h2>
+      <p>Ich bereinige alle fehlenden Alt-Texte, Icon-Buttons und Kontrastpunkte direkt in Ihrem Theme innerhalb von 24 Stunden — inklusive dokumentiertem BFSG-Prüfprotokoll. Sie können direkt buchen oder mir einfach kurz auf meine E-Mail antworten.</p>
+      <a class="btn" href="https://tomris.gumroad.com/l/cprhm" target="_blank" rel="noopener noreferrer">Komplettpaket buchen ($95 Festpreis)</a>
+    </div>
+  </div>
+</body>
+</html>

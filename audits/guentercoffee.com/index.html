@@ -14,28 +14,29 @@
     .wrap { max-width: 860px; margin: 0 auto; }
     .card { background:var(--surf); border:1px solid var(--border); border-radius:12px; padding:20px; margin:16px 0; }
     img.shot { width:100%; height:auto; border-radius:8px; border:1px solid var(--border); margin-top:10px; }
-    pre { background:#020617; color:#e2e8f0; padding:14px; border-radius:8px; overflow-x:auto; font-size:13px; }
+    pre { background:#020617; color:#e2e8f0; padding:14px; border-radius:8px; overflow-x:auto; font-size:13px; white-space:pre-wrap; word-break:break-word; }
     .btn { display:inline-block; background:#2563eb; color:#fff; padding:11px 18px; border-radius:9px; text-decoration:none; font-weight:700; }
+    .muted { color:var(--muted); font-size:14px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <h1>BFSG / Barrierefreiheit Kurzcheck: Günter Coffee Roasters</h1>
-    <p style="color:var(--muted)">https://guentercoffee.com (Germany (BFSG)) &bull; 2 direkte DOM-Befunde</p>
+    <p class="muted">https://guentercoffee.com (Deutschland — BFSG) &bull; 2 konkrete DOM-Befunde</p>
     <div class="card"><h2>Geprüfte Startseite (Live-Aufnahme)</h2><img class="shot" src="./live-site.png" alt="Günter Coffee Roasters homepage screenshot"></div>
     <div class="card">
       <h2>1. Konkrete Befunde im HTML</h2>
-      <ul><li><strong>WCAG 1.1.1 Non-text Content (Level A):</strong> 2 &lt;img&gt; tag(s) in live homepage DOM omit an alt attribute.</li><li><strong>WCAG 4.1.2 Name, Role, Value (Level A):</strong> 5 icon-only &lt;button&gt; control(s) lack aria-label or accessible text.</li></ul>
+      <ul><li><strong>WCAG 1.1.1 Nicht-Text-Inhalte (Stufe A):</strong> 2 &lt;img&gt;-Elemente im Live-DOM der Startseite haben kein alt-Attribut.</li><li><strong>WCAG 4.1.2 Name, Rolle, Wert (Stufe A):</strong> 5 Icon-Buttons (&lt;button&gt;) fehlen ein aria-label oder ein zugänglicher Name.</li></ul>
       <pre><code>&lt;img src=&quot;//guentercoffee.com/cdn/shop/t/93/assets/icon-arrow-long.svg?v=52181053685784989641773018519&quot;&gt;</code></pre>
     </div>
     <div class="card">
       <h2>2. Kostenloser Sofort-Fix zum Kopieren</h2>
-      <pre><code>&lt;!-- Add explicit alt text / aria-label on controls detected on https://guentercoffee.com --&gt;
-&lt;img alt=&quot;Produktansicht&quot; src=&quot;//guentercoffee.com/cdn/shop/t/93/assets/icon-arrow-long.svg?v=52181053685784989641773018519&quot;&gt;</code></pre>
+      <pre><code>&lt;!-- Konkretes Element auf https://guentercoffee.com inkl. Barrierefreiheits-Korrektur --&gt;
+&lt;img alt=&quot;icon arrow long&quot; src=&quot;//guentercoffee.com/cdn/shop/t/93/assets/icon-arrow-long.svg?v=52181053685784989641773018519&quot;&gt;</code></pre>
     </div>
     <div class="card">
       <h2>3. Komplette Behebung + BFSG-Prüfprotokoll ($95 Festpreis)</h2>
-      <p>Ich bereinige alle Icon-Buttons, Kontraste und fehlenden Alt-Texte direkt in Ihrem Theme inklusive dokumentiertem Prüfprotokoll.</p>
+      <p>Ich bereinige alle fehlenden Alt-Texte, Icon-Buttons und Kontrastpunkte direkt in Ihrem Theme innerhalb von 24 Stunden — inklusive dokumentiertem BFSG-Prüfprotokoll. Sie können direkt buchen oder mir einfach kurz auf meine E-Mail antworten.</p>
       <a class="btn" href="https://tomris.gumroad.com/l/cprhm" target="_blank" rel="noopener noreferrer">Komplettpaket buchen ($95 Festpreis)</a>
     </div>
   </div>
