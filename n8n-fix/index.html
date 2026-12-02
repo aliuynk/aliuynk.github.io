@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>n8n-fix &amp; FlowVault — Deterministic AI-JSON Auto-Repair Studio + 30 Validated Workflows</title>
+  <meta name="description" content="Stop fighting broken ChatGPT/Claude n8n JSON exports. Deterministically repair hallucinated nodes, missing typeVersions, broken connections, unprefixed expressions &amp; leaked secrets directly in your browser." />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080c14;
+      --surface: #0f1624;
+      --surface-2: #151f32;
+      --border: #23324d;
+      --text: #eef3fc;
+      --muted: #98a9c6;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --purple: #a78bfa;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      scrollbar-color: #36496b #0c121e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 12% 0%, #11223a 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      min-block-size: 100dvh;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      inline-size: min(1240px, 94%);
+      margin-inline: auto;
+      padding-block: 1.5rem 4rem;
+    }
+
+    header.nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: safe center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block-end: 1.5rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 34px;
+      block-size: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #041019;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: border-color 140ms ease, transform 140ms ease, background-color 140ms ease;
+    }
+    .btn:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-1px); }
+    .btn.primary {
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      border-color: transparent;
+      color: #031117;
+      font-weight: 700;
+    }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .btn.ghost { background: transparent; }
+
+    .hero {
+      padding-block: 2.2rem 1.75rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 1.75rem;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent-2);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      margin-block-end: 0.85rem;
+    }
+
+    h1 {
+      margin: 0 0 0.8rem;
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+    .lead {
+      margin: 0 0 1.3rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-inline-size: 62ch;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .metrics-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .stat {
+      background: var(--surface-2);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 9px;
+      padding: 0.85rem;
+    }
+    .stat-val { font-size: 1.45rem; font-weight: 800; font-family: var(--mono); color: var(--accent); }
+    .stat-lbl { font-size: 0.8rem; color: var(--muted); margin-block-start: 0.2rem; }
+
+    section.panel {
+      margin-block-start: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: safe center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-block-end: 1rem;
+    }
+    .section-head h2 { margin: 0; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .pill {
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill:hover, .pill.active {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.2rem;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+    .col-pane { min-inline-size: 0; display: grid; gap: 0.85rem; }
+
+    textarea.code-input {
+      inline-size: 100%;
+      min-block-size: 320px;
+      background: #060a11;
+      color: #dbeafe;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      resize: vertical;
+      scrollbar-gutter: stable;
+    }
+    textarea.code-input:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .score-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+    }
+    .score-num {
+      font-family: var(--mono);
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+    .score-good { color: var(--accent-2); }
+    .score-warn { color: var(--warn); }
+    .score-bad { color: var(--danger); }
+
+    .svg-stage {
+      background: #060a11;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+      padding: 0.65rem;
+      min-block-size: 190px;
+    }
+    svg.flow-graph {
+      display: block;
+      inline-size: 100%;
+      min-inline-size: 560px;
+      block-size: auto;
+    }
+
+    .issue-list {
+      max-block-size: 230px;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+      overscroll-behavior: contain;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .issue-item {
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0a101b;
+      font-size: 0.84rem;
+    }
+    .issue-item strong { font-family: var(--mono); font-size: 0.76rem; }
+    .sev-critical { border-inline-start: 3px solid var(--danger); }
+    .sev-error { border-inline-start: 3px solid #fb923c; }
+    .sev-warning { border-inline-start: 3px solid var(--warn); }
+    .sev-fix { border-inline-start: 3px solid var(--accent-2); }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 1rem;
+      margin-block-start: 1rem;
+    }
+    .wf-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 0.5rem;
+      min-inline-size: 0;
+    }
+    .wf-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+    }
+    .tier-tag {
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .tier-free { background: rgba(52, 211, 153, 0.16); color: var(--accent-2); }
+    .tier-pro { background: rgba(167, 139, 250, 0.16); color: var(--purple); }
+    .wf-card h3 { margin: 0; font-size: 1rem; line-height: 1.3; }
+    .wf-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+    .wf-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-block-start: 0.5rem;
+      border-block-start: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-block-start: 2.5rem;
+      padding-block-start: 1.25rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <div class="brand">
+        <span class="brand-badge">{}</span>
+        <span>n8n-fix <span style="color:var(--muted);font-weight:500;">× FlowVault</span></span>
+      </div>
+      <nav class="nav-links">
+        <a class="btn ghost" href="https://github.com/aliuynk/n8n-fix" target="_blank" rel="noopener">GitHub CLI (MIT)</a>
+        <a class="btn" href="https://tomris.gumroad.com/l/flowvault-starter" target="_blank" rel="noopener">Free Starter ($0+)</a>
+        <a class="btn primary" href="https://tomris.gumroad.com/l/flowvault" target="_blank" rel="noopener">FlowVault Pro — 30 Workflows ($14)</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">100% Client-Side Deterministic Engine · Zero Server Upload</span>
+        <h1>Fix Broken AI-Generated <span style="color:var(--accent);">n8n</span> Workflows in 1 Click.</h1>
+        <p class="lead">
+          ChatGPT &amp; Claude routinely hallucinate invalid node types (<code>n8n-nodes-base.openAi</code>, <code>httpRequests</code>, deprecated <code>function</code>), omit <code>webhookId</code> UUIDs, break <code>connections</code>, forget <code>=</code> on expressions, and leak API keys inline. Paste any broken JSON below to audit, auto-repair, visualize, and download an import-ready graph.
+        </p>
+        <div class="cta-row">
+          <button class="btn primary" id="btn-repair-now" type="button">Auto-Repair Active JSON</button>
+          <a class="btn" href="#blueprints">Browse 5 Free Blueprints</a>
+          <a class="btn" href="https://tomris.gumroad.com/l/flowvault" target="_blank" rel="noopener">Get All 30 Pro Systems ($14)</a>
+        </div>
+      </div>
+
+      <div class="metrics-card">
+        <div class="stat">
+          <div class="stat-val">21+</div>
+          <div class="stat-lbl">Hallucinated LLM node aliases mapped to official n8n packages</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">30/30</div>
+          <div class="stat-lbl">FlowVault workflows pre-audited to 100/100 health score</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">0ms</div>
+          <div class="stat-lbl">Cloud exposure — secret redaction runs locally in your browser</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">CI/CD</div>
+          <div class="stat-lbl">Zero-dependency Node CLI &amp; GitHub Action workflow included</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="studio">
+      <div class="section-head">
+        <h2>Interactive AI-JSON Debugger &amp; Auto-Repair Studio</h2>
+        <div class="preset-row">
+          <button class="pill active" type="button" data-preset="chatgpt-hallucination">Preset 1: Hallucinated ChatGPT JSON</button>
+          <button class="pill" type="button" data-preset="leaked-secret">Preset 2: Leaked API Key + Literal {{ }}</button>
+          <button class="pill" type="button" data-preset="legacy-dangling">Preset 3: Deprecated Function + Broken Edges</button>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <div class="col-pane">
+          <label for="raw-json" style="font-size:0.86rem;color:var(--muted);font-weight:600;">
+            1. Paste Broken ChatGPT / Claude / n8n Workflow JSON (or drop a .json file)
+          </label>
+          <textarea id="raw-json" class="code-input" spellcheck="false"></textarea>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+            <button class="btn primary" id="btn-apply-repair" type="button">Apply Deterministic Auto-Repair &rarr;</button>
+            <button class="btn" id="btn-audit-only" type="button">Re-Audit Current Input</button>
+            <label class="btn" style="cursor:pointer;">
+              Load .json File
+              <input id="file-upload" type="file" accept=".json,.txt" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="col-pane">
+          <div class="score-bar">
+            <div>
+              <div style="font-size:0.78rem;color:var(--muted);">Workflow Health Score</div>
+              <div id="score-display" class="score-num score-good">100 / 100</div>
+            </div>
+            <div id="stats-summary" style="font-family:var(--mono);font-size:0.8rem;color:var(--muted);"></div>
+            <div style="display:flex;gap:0.5rem;">
+              <button class="btn" id="btn-copy-repaired" type="button">Copy Fixed JSON</button>
+              <button class="btn primary" id="btn-download-repaired" type="button">Download Fixed .json</button>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="graph-svg" class="flow-graph" viewBox="0 0 800 220" role="img" aria-label="Workflow Node Graph"></svg>
+          </div>
+
+          <div>
+            <div style="font-size:0.84rem;font-weight:600;margin-block-end:0.4rem;">Diagnostics &amp; Applied Fixes</div>
+            <div id="issues-box" class="issue-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="blueprints">
+      <div class="section-head">
+        <div>
+          <h2>FlowVault Production Blueprints (5 Free Instant Download + 25 Pro Systems)</h2>
+          <div style="font-size:0.9rem;color:var(--muted);">Every workflow passes <code>n8n-fix audit</code> at 100/100 with Error Trigger alerting, retry policies, and <code>$env</code> credentials.</div>
+        </div>
+        <div class="preset-row" id="vertical-filters">
+          <button class="pill active" type="button" data-filter="all">All (30)</button>
+          <button class="pill" type="button" data-filter="free">Free Starter (5)</button>
+          <button class="pill" type="button" data-filter="AI Agents & Messaging">AI Agents</button>
+          <button class="pill" type="button" data-filter="E-Commerce & Billing">E-Commerce</button>
+          <button class="pill" type="button" data-filter="B2B Sales & CRM">B2B &amp; CRM</button>
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="catalog-grid"></div>
+    </section>
+
+    <footer>
+      <div>Built with zero dependencies by <a href="https://github.com/aliuynk/n8n-fix" target="_blank" rel="noopener">aliuynk/n8n-fix</a> (MIT License).</div>
+      <div>Full 30-Workflow Pro Pack ($14) &amp; Free Starter ($0+ PWYW) on <a href="https://tomris.gumroad.com/l/flowvault" target="_blank" rel="noopener">Gumroad</a>.</div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { auditWorkflow, repairWorkflow } from './src/validator.mjs';
+
+    const PRESETS = {
+      'chatgpt-hallucination': `Here is the n8n workflow you asked for:\n\`\`\`json\n${JSON.stringify({
+        name: 'AI Lead Enricher (LLM Export)',
+        nodes: [
+          { name: 'Schedule', type: 'n8n-nodes-base.cron', parameters: {} },
+          { name: 'Fetch Leads', type: 'n8n-nodes-base.httpRequests', parameters: { url: 'https://api.crm.example/leads' } },
+          { name: 'Score ICP', type: 'n8n-nodes-base.chatGpt', parameters: { prompt: 'Score {{ $json.company }}' } },
+          { name: 'Notify Slack', type: 'n8n-nodes-base.slackPost', parameters: { text: 'Scored lead {{ $json.email }}' } }
+        ],
+        connections: {
+          Schedule: { main: [[{ node: 'Fetch Leads', type: 'main', index: 0 }]] },
+          'Fetch Leads': { main: [[{ node: 'Score ICP', type: 'main', index: 0 }]] },
+          'Score ICP': { main: [[{ node: 'Notify Slack', type: 'main', index: 0 }]] }
+        }
+      }, null, 2)}\n\`\`\``,
+      'leaked-secret': JSON.stringify({
+        name: 'Webhook with Leaked Key & Missing Equals',
+        nodes: [
+          { name: 'Lead Hook', type: 'n8n-nodes-base.webhook', parameters: {} },
+          { name: 'Call OpenAI', type: 'n8n-nodes-base.openAi', parameters: { apiKey: 'sk-proj-EXAMPLE9876543210ABCDEFGHIJK', prompt: 'Summarize {{ $json.note }}' } },
+          { name: 'Write Postgres', type: 'n8n-nodes-base.postgresql', parameters: { table: 'summaries' } }
+        ],
+        connections: {
+          'Lead Hook': { main: [[{ node: 'Call OpenAI', type: 'main', index: 0 }]] },
+          'Call OpenAI': { main: [[{ node: 'Write Postgres', type: 'main', index: 0 }]] }
+        }
+      }, null, 2),
+      'legacy-dangling': JSON.stringify({
+        name: 'Deprecated Function + Broken Connections',
+        nodes: [
+          { id: '1', name: 'Manual', type: 'n8n-nodes-base.manualTrigger', typeVersion: 1, position: [0, 0], parameters: {} },
+          { id: '2', name: 'Transform', type: 'n8n-nodes-base.function', typeVersion: 1, position: [0, 0], parameters: { functionCode: 'return items;' } },
+          { id: '3', name: 'Send', type: 'n8n-nodes-base.gmailSend', typeVersion: 1, position: [560, 260], parameters: { subject: 'Report ready' } }
+        ],
+        connections: {
+          manual: { main: [[{ node: 'transform', type: 'main', index: 0 }, { node: 'DeletedNode', type: 'main', index: 0 }]] },
+          Transform: { main: [[{ node: 'Send', type: 'main', index: 0 }]] }
+        }
+      }, null, 2)
+    };
+
+    const rawEl = document.getElementById('raw-json');
+    const scoreEl = document.getElementById('score-display');
+    const statsEl = document.getElementById('stats-summary');
+    const issuesBox = document.getElementById('issues-box');
+    const svgEl = document.getElementById('graph-svg');
+    const catalogGrid = document.getElementById('catalog-grid');
+
+    let lastRepaired = null;
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+      return el;
+    }
+
+    function renderGraph(graph) {
+      svgEl.replaceChildren();
+      const nodes = graph?.nodes || [];
+      if (nodes.length === 0) {
+        svgEl.setAttribute('viewBox', '0 0 800 180');
+        const txt = createSvgEl('text', { x: 400, y: 95, 'text-anchor': 'middle', fill: '#98a9c6', 'font-size': 14 });
+        txt.textContent = 'Paste valid or broken n8n workflow JSON to preview its execution graph';
+        svgEl.appendChild(txt);
+        return;
+      }
+
+      const xs = nodes.map((n) => (Array.isArray(n.position) ? n.position[0] : 0));
+      const ys = nodes.map((n) => (Array.isArray(n.position) ? n.position[1] : 0));
+      const minX = Math.min(...xs);
+      const maxX = Math.max(...xs);
+      const minY = Math.min(...ys);
+      const maxY = Math.max(...ys);
+      const spanX = Math.max(1, maxX - minX);
+      const spanY = Math.max(1, maxY - minY);
+
+      const width = 920;
+      const height = 270;
+      svgEl.setAttribute('viewBox', `0 0 ${width} ${height}`);
+
+      const posMap = new Map();
+      nodes.forEach((n, idx) => {
+        const nx = Array.isArray(n.position) ? n.position[0] : idx * 240;
+        const ny = Array.isArray(n.position) ? n.position[1] : 240;
+        const px = nodes.length === 1 ? width / 2 : 95 + ((nx - minX) / spanX) * (width - 210);
+        const py = spanY < 10 ? height / 2 : 55 + ((ny - minY) / spanY) * (height - 115);
+        posMap.set(n.name, { x: px, y: py, node: n });
+      });
+
+      const catColor = {
+        trigger: '#34d399',
+        ai: '#a78bfa',
+        'ai-subnode': '#c084fc',
+        logic: '#fbbf24',
+        app: '#38bdf8',
+        data: '#60a5fa',
+        core: '#94a3b8'
+      };
+
+      for (const e of graph.edges || []) {
+        const a = posMap.get(e.from);
+        const b = posMap.get(e.to);
+        if (!a || !b) continue;
+        const mx = (a.x + b.x) / 2;
+        const path = createSvgEl('path', {
+          d: `M ${a.x} ${a.y} C ${mx} ${a.y}, ${mx} ${b.y}, ${b.x} ${b.y}`,
+          fill: 'none',
+          stroke: e.slotType?.startsWith('ai_') ? '#a78bfa' : '#38bdf8',
+          'stroke-width': 2,
+          'stroke-dasharray': e.slotType?.startsWith('ai_') ? '5 4' : 'none',
+          opacity: 0.72
+        });
+        svgEl.appendChild(path);
+      }
+
+      for (const { x, y, node } of posMap.values()) {
+        const g = createSvgEl('g', { transform: `translate(${x - 62}, ${y - 24})` });
+        const rect = createSvgEl('rect', {
+          width: 124,
+          height: 48,
+          rx: 9,
+          fill: '#111a2c',
+          stroke: catColor[node.category] || '#38bdf8',
+          'stroke-width': 1.6
+        });
+        const title = createSvgEl('text', {
+          x: 62,
+          y: 20,
+          'text-anchor': 'middle',
+          fill: '#eef3fc',
+          'font-size': 11,
+          'font-weight': 700
+        });
+        title.textContent = node.name.length > 17 ? `${node.name.slice(0, 15)}…` : node.name;
+        const sub = createSvgEl('text', {
+          x: 62,
+          y: 36,
+          'text-anchor': 'middle',
+          fill: '#98a9c6',
+          'font-size': 9.5
+        });
+        const shortType = String(node.type || '').split('.').pop();
+        sub.textContent = `${shortType} v${node.typeVersion ?? '?'}`;
+        g.append(rect, title, sub);
+        svgEl.appendChild(g);
+      }
+    }
+
+    function runAudit(applyFix = false) {
+      const text = rawEl.value;
+      const res = applyFix ? repairWorkflow(text) : auditWorkflow(text);
+      const fixPreview = repairWorkflow(text);
+      lastRepaired = fixPreview.repaired;
+
+      if (applyFix && fixPreview.repaired) {
+        const formatted = JSON.stringify(fixPreview.repaired, null, 2);
+        rawEl.value = formatted;
+        const cleanAudit = auditWorkflow(formatted);
+        updatePanel(cleanAudit, fixPreview.fixesApplied);
+        return;
+      }
+      updatePanel(res, []);
+    }
+
+    function updatePanel(res, appliedFixes) {
+      scoreEl.textContent = `${res.healthScore} / 100`;
+      scoreEl.className = `score-num ${res.healthScore >= 90 ? 'score-good' : res.healthScore >= 60 ? 'score-warn' : 'score-bad'}`;
+      statsEl.textContent = `nodes: ${res.stats.executableNodes} | edges: ${res.stats.edgeCount} | critical: ${res.stats.critical} | errors: ${res.stats.error}`;
+
+      issuesBox.replaceChildren();
+      if (appliedFixes.length > 0) {
+        for (const msg of appliedFixes) {
+          const div = document.createElement('div');
+          div.className = 'issue-item sev-fix';
+          const tag = document.createElement('strong');
+          tag.textContent = '[FIXED] ';
+          div.append(tag, document.createTextNode(msg));
+          issuesBox.appendChild(div);
+        }
+      }
+      if (res.issues.length === 0) {
+        const div = document.createElement('div');
+        div.className = 'issue-item sev-fix';
+        const tag = document.createElement('strong');
+        tag.textContent = '[PASS] ';
+        div.append(tag, document.createTextNode('Zero schema issues, valid node versions, clean connections, and zero leaked secrets. Ready to import into n8n.'));
+        issuesBox.appendChild(div);
+      } else {
+        for (const iss of res.issues) {
+          const div = document.createElement('div');
+          div.className = `issue-item sev-${iss.severity}`;
+          const tag = document.createElement('strong');
+          tag.textContent = `[${iss.severity.toUpperCase()}] ${iss.node} — `;
+          div.append(tag, document.createTextNode(iss.message));
+          issuesBox.appendChild(div);
+        }
+      }
+      renderGraph(res.graph);
+    }
+
+    document.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-preset]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        rawEl.value = PRESETS[btn.dataset.preset];
+        runAudit(false);
+      });
+    });
+
+    document.getElementById('btn-apply-repair').addEventListener('click', () => runAudit(true));
+    document.getElementById('btn-repair-now').addEventListener('click', () => {
+      document.getElementById('studio').scrollIntoView({ behavior: 'smooth' });
+      runAudit(true);
+    });
+    document.getElementById('btn-audit-only').addEventListener('click', () => runAudit(false));
+
+    document.getElementById('file-upload').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      rawEl.value = await file.text();
+      runAudit(false);
+    });
+
+    document.getElementById('btn-copy-repaired').addEventListener('click', async () => {
+      const payload = lastRepaired ? JSON.stringify(lastRepaired, null, 2) : rawEl.value;
+      await navigator.clipboard.writeText(payload);
+      const btn = document.getElementById('btn-copy-repaired');
+      const prev = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = prev; }, 1600);
+    });
+
+    document.getElementById('btn-download-repaired').addEventListener('click', () => {
+      const payload = lastRepaired ? JSON.stringify(lastRepaired, null, 2) : rawEl.value;
+      const blob = new Blob([payload + '\n'], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${(lastRepaired?.name || 'repaired-workflow').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    let allCatalog = [];
+    function renderCatalog(filterVal = 'all') {
+      catalogGrid.replaceChildren();
+      const filtered = allCatalog.filter((item) => {
+        if (filterVal === 'all') return true;
+        if (filterVal === 'free') return item.tier === 'free';
+        return item.vertical === filterVal;
+      });
+      for (const item of filtered) {
+        const card = document.createElement('article');
+        card.className = 'wf-card';
+
+        const meta = document.createElement('div');
+        meta.className = 'wf-meta';
+        const vert = document.createElement('span');
+        vert.textContent = item.vertical;
+        const badge = document.createElement('span');
+        badge.className = `tier-tag tier-${item.tier}`;
+        badge.textContent = item.tier === 'free' ? 'Free Starter' : 'Pro Pack';
+        meta.append(vert, badge);
+
+        const h3 = document.createElement('h3');
+        h3.textContent = `${item.id}. ${item.title}`;
+
+        const p = document.createElement('p');
+        p.textContent = item.summary;
+
+        const foot = document.createElement('div');
+        foot.className = 'wf-foot';
+        const info = document.createElement('span');
+        info.textContent = `${item.nodeCount} nodes · 100/100`;
+
+        const action = document.createElement(item.tier === 'free' ? 'button' : 'a');
+        action.className = item.tier === 'free' ? 'btn primary' : 'btn';
+        if (item.tier === 'free') {
+          action.type = 'button';
+          action.textContent = 'Load in Studio';
+          action.addEventListener('click', async () => {
+            const resp = await fetch(`./workflows/free/${item.fileName}`);
+            rawEl.value = await resp.text();
+            runAudit(false);
+            document.getElementById('studio').scrollIntoView({ behavior: 'smooth' });
+          });
+        } else {
+          action.href = 'https://tomris.gumroad.com/l/flowvault';
+          action.target = '_blank';
+          action.rel = 'noopener';
+          action.textContent = 'Unlock in Pro ($14)';
+        }
+        foot.append(info, action);
+        card.append(meta, h3, p, foot);
+        catalogGrid.appendChild(card);
+      }
+    }
+
+    document.querySelectorAll('#vertical-filters [data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#vertical-filters [data-filter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCatalog(btn.dataset.filter);
+      });
+    });
+
+    rawEl.value = PRESETS['chatgpt-hallucination'];
+    runAudit(false);
+
+    fetch('./workflows/catalog.json')
+      .then((r) => r.json())
+      .then((data) => {
+        allCatalog = data;
+        renderCatalog('all');
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

@@ -1,0 +1,517 @@
+[
+  {
+    "id": "01",
+    "tier": "free",
+    "vertical": "B2B Sales & CRM",
+    "slug": "ai-lead-enrichment-crm-router",
+    "title": "AI Lead Enrichment & ICP Score Router",
+    "summary": "Validates inbound form/webhook leads, filters free emails, enriches company domain via Clearbit/HTTP, scores ICP fit with OpenAI, routes hot leads to HubSpot + Slack, and responds cleanly.",
+    "fileName": "01-ai-lead-enrichment-crm-router.json",
+    "relPath": "workflows/free/01-ai-lead-enrichment-crm-router.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "ENRICHMENT_API_KEY",
+      "OPENAI_API_KEY",
+      "SLACK_ALERTS_CHANNEL"
+    ]
+  },
+  {
+    "id": "02",
+    "tier": "free",
+    "vertical": "E-Commerce & Billing",
+    "slug": "stripe-sale-invoice-slack-alert",
+    "title": "Stripe Payment -> Tax Receipt, Sheet Ledger & Slack Alert",
+    "summary": "Triggers on completed Stripe charges, normalizes currency/VAT fields, generates an invoice webhook call, logs net revenue in Google Sheets, and notifies #revenue in Slack.",
+    "fileName": "02-stripe-sale-invoice-slack-alert.json",
+    "relPath": "workflows/free/02-stripe-sale-invoice-slack-alert.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "INVOICE_API_KEY",
+      "SHEET_LEDGER_ID",
+      "SLACK_REVENUE_CHANNEL"
+    ]
+  },
+  {
+    "id": "03",
+    "tier": "free",
+    "vertical": "Competitive Intelligence",
+    "slug": "competitor-pricing-change-watcher",
+    "title": "Scheduled Competitor Pricing & Plan Change Watcher",
+    "summary": "Runs every 6 hours, fetches competitor pricing JSON/HTML endpoints with exponential retry, computes price delta via Code node, logs snapshot to Postgres, and alerts Slack when tiers shift.",
+    "fileName": "03-competitor-pricing-change-watcher.json",
+    "relPath": "workflows/free/03-competitor-pricing-change-watcher.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "COMPETITOR_WATCH_URL",
+      "OPENAI_API_KEY",
+      "SLACK_COMPETITIVE_CHANNEL"
+    ]
+  },
+  {
+    "id": "04",
+    "tier": "free",
+    "vertical": "Support & AI Ops",
+    "slug": "support-ticket-ai-triage-hitl",
+    "title": "Support Ticket AI Triage & Draft Reply (Human-in-the-Loop)",
+    "summary": "Receives support webhooks, classifies urgency & billing/bug category with AI, fetches account tier, posts Urgent bugs to Slack immediately, and stages Gmail draft replies for standard questions.",
+    "fileName": "04-support-ticket-ai-triage-hitl.json",
+    "relPath": "workflows/free/04-support-ticket-ai-triage-hitl.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "HELPDESK_API_KEY",
+      "OPENAI_API_KEY",
+      "SUPPORT_ESCALATION_CHANNEL"
+    ]
+  },
+  {
+    "id": "05",
+    "tier": "free",
+    "vertical": "Ops & Analytics",
+    "slug": "daily-executive-kpi-digest",
+    "title": "Daily 08:30 Executive Revenue, Churn & Error KPI Digest",
+    "summary": "Fetches Stripe MRR, Postgres active users, and failed workflow counts every morning, merges metrics safely, drafts an executive anomaly brief via LLM, and sends Telegram + Slack digest.",
+    "fileName": "05-daily-executive-kpi-digest.json",
+    "relPath": "workflows/free/05-daily-executive-kpi-digest.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "ANALYTICS_API_TOKEN",
+      "OPENAI_API_KEY",
+      "TELEGRAM_EXEC_CHAT_ID"
+    ]
+  },
+  {
+    "id": "06",
+    "tier": "pro",
+    "vertical": "E-Commerce & Billing",
+    "slug": "shopify-cart-abandonment-recovery-sms",
+    "title": "Shopify High-Value Cart Abandonment AI Recovery",
+    "summary": "Watches abandoned checkouts > $75, checks inventory via HTTP, drafts personalized objection-handling offer, and dispatches delayed recovery email.",
+    "fileName": "06-shopify-cart-abandonment-recovery-sms.json",
+    "relPath": "workflows/pro/06-shopify-cart-abandonment-recovery-sms.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "SHOPIFY_ADMIN_TOKEN",
+      "OPENAI_API_KEY"
+    ]
+  },
+  {
+    "id": "07",
+    "tier": "pro",
+    "vertical": "E-Commerce & Billing",
+    "slug": "stripe-failed-dunning-escalation",
+    "title": "Stripe Failed Subscription Dunning & VIP Escalation",
+    "summary": "Captures invoice_payment_failed events, scores LTV in Postgres, routes enterprise churn risks to Slack + Notion account page.",
+    "fileName": "07-stripe-failed-dunning-escalation.json",
+    "relPath": "workflows/pro/07-stripe-failed-dunning-escalation.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "STRIPE_RESTRICTED_KEY",
+      "NOTION_REVOPS_DB"
+    ]
+  },
+  {
+    "id": "08",
+    "tier": "pro",
+    "vertical": "E-Commerce & Billing",
+    "slug": "shopify-negative-review-refund-shield",
+    "title": "1-Star Review Auto-Escalation & Partial Refund Guard",
+    "summary": "Polls store reviews hourly, runs sentiment + root-cause extraction, alerts CS lead on Slack, and logs defect SKU tags in Airtable.",
+    "fileName": "08-shopify-negative-review-refund-shield.json",
+    "relPath": "workflows/pro/08-shopify-negative-review-refund-shield.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "REVIEWS_API_KEY",
+      "AIRTABLE_BASE_ID"
+    ]
+  },
+  {
+    "id": "09",
+    "tier": "pro",
+    "vertical": "E-Commerce & Billing",
+    "slug": "multi-currency-payout-reconciliation",
+    "title": "Multi-Currency Gumroad/Stripe Payout Reconciler",
+    "summary": "Reconciles payout fees, FX spread, and net deposits daily into Postgres and Google Sheets bookkeeping tabs.",
+    "fileName": "09-multi-currency-payout-reconciliation.json",
+    "relPath": "workflows/pro/09-multi-currency-payout-reconciliation.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "FX_RATES_API_KEY",
+      "LEDGER_SHEET_ID"
+    ]
+  },
+  {
+    "id": "10",
+    "tier": "pro",
+    "vertical": "E-Commerce & Billing",
+    "slug": "preorder-inventory-waitlist-dispatcher",
+    "title": "Back-In-Stock SKU Matcher & Buyer Notifier",
+    "summary": "Triggers on inventory webhook restock, queries waiting buyers in Postgres, batches notifications safely, and records conversion attribution.",
+    "fileName": "10-preorder-inventory-waitlist-dispatcher.json",
+    "relPath": "workflows/pro/10-preorder-inventory-waitlist-dispatcher.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "WAREHOUSE_SECRET",
+      "OPENAI_API_KEY"
+    ]
+  },
+  {
+    "id": "11",
+    "tier": "pro",
+    "vertical": "AI Agents & Messaging",
+    "slug": "langchain-rag-webhook-concierge",
+    "title": "Tool-Using AI Concierge with Window Memory & Citation Guard",
+    "summary": "LangChain AI Agent connected to OpenAI Chat Model, Window Buffer Memory, and HTTP Knowledge Tool returning verified responses over Webhook.",
+    "fileName": "11-langchain-rag-webhook-concierge.json",
+    "relPath": "workflows/pro/11-langchain-rag-webhook-concierge.json",
+    "nodeCount": 12,
+    "edgeCount": 10,
+    "healthScore": 100,
+    "envVars": [
+      "OPENAI_API_KEY",
+      "KB_SEARCH_TOKEN"
+    ]
+  },
+  {
+    "id": "12",
+    "tier": "pro",
+    "vertical": "AI Agents & Messaging",
+    "slug": "telegram-voice-meeting-action-extractor",
+    "title": "Telegram Founder Voice/Text -> Notion Tasks & Calendar",
+    "summary": "Captures Telegram updates, normalizes action items via LLM JSON mode, creates Notion tasks, and replies with inline checklist confirmation.",
+    "fileName": "12-telegram-voice-meeting-action-extractor.json",
+    "relPath": "workflows/pro/12-telegram-voice-meeting-action-extractor.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "TELEGRAM_BOT_TOKEN",
+      "NOTION_TASKS_DB"
+    ]
+  },
+  {
+    "id": "13",
+    "tier": "pro",
+    "vertical": "AI Agents & Messaging",
+    "slug": "prompt-injection-pii-sanitizer-proxy",
+    "title": "Inbound AI Webhook PII & Prompt-Injection Firewall",
+    "summary": "Inspects inbound agent payloads for SSN/API-key/jailbreak markers before forwarding to downstream LLM tools, quarantining risky hits in Postgres.",
+    "fileName": "13-prompt-injection-pii-sanitizer-proxy.json",
+    "relPath": "workflows/pro/13-prompt-injection-pii-sanitizer-proxy.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "GUARDRAIL_SALT",
+      "OPENAI_API_KEY"
+    ]
+  },
+  {
+    "id": "14",
+    "tier": "pro",
+    "vertical": "AI Agents & Messaging",
+    "slug": "ai-eval-regression-nightly-runner",
+    "title": "Nightly Golden-Dataset LLM Accuracy & Latency Auditor",
+    "summary": "Runs scheduled test prompts against production endpoint, computes latency + exact-match JSON compliance, and posts regression alerts to Slack.",
+    "fileName": "14-ai-eval-regression-nightly-runner.json",
+    "relPath": "workflows/pro/14-ai-eval-regression-nightly-runner.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "TARGET_AGENT_URL",
+      "OPENAI_API_KEY"
+    ]
+  },
+  {
+    "id": "15",
+    "tier": "pro",
+    "vertical": "AI Agents & Messaging",
+    "slug": "multi-model-fallback-router",
+    "title": "OpenAI -> Anthropic Cost & Rate-Limit Circuit Breaker",
+    "summary": "Tries primary cheap fast model HTTP call, catches 429/5xx cleanly via Switch/Code, tracks token spend in Google Sheets, and escalates tier.",
+    "fileName": "15-multi-model-fallback-router.json",
+    "relPath": "workflows/pro/15-multi-model-fallback-router.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "OPENAI_API_KEY",
+      "ANTHROPIC_API_KEY"
+    ]
+  },
+  {
+    "id": "16",
+    "tier": "pro",
+    "vertical": "B2B Sales & CRM",
+    "slug": "github-stargazer-b2b-signal-router",
+    "title": "GitHub Repo Activity -> Corporate Domain & CRM Alert",
+    "summary": "Ingests contributor/stargazer webhooks, resolves company metadata via HTTP, filters personal domains, and logs high-intent enterprise accounts.",
+    "fileName": "16-github-stargazer-b2b-signal-router.json",
+    "relPath": "workflows/pro/16-github-stargazer-b2b-signal-router.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "GITHUB_WEBHOOK_SECRET",
+      "ENRICHMENT_API_KEY"
+    ]
+  },
+  {
+    "id": "17",
+    "tier": "pro",
+    "vertical": "B2B Sales & CRM",
+    "slug": "hubspot-stale-deal-nudge-generator",
+    "title": "Stale Pipeline Deal Detector & Personalized Rep Brief",
+    "summary": "Polls HubSpot deals untouched > 10 days, summarizes last email context via LLM, and stages a Gmail check-in draft for the deal owner.",
+    "fileName": "17-hubspot-stale-deal-nudge-generator.json",
+    "relPath": "workflows/pro/17-hubspot-stale-deal-nudge-generator.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "HUBSPOT_PRIVATE_TOKEN",
+      "OPENAI_API_KEY"
+    ]
+  },
+  {
+    "id": "18",
+    "tier": "pro",
+    "vertical": "B2B Sales & CRM",
+    "slug": "inbound-demo-precall-dossier",
+    "title": "Booked Calendly/Cal.com Call -> Slack Pre-Call Dossier",
+    "summary": "Fires on meeting webhook, pulls company news & tech stack via HTTP, generates 5 discovery questions, and posts dossier to #sales 2 hours before call.",
+    "fileName": "18-inbound-demo-precall-dossier.json",
+    "relPath": "workflows/pro/18-inbound-demo-precall-dossier.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "CALCOM_SECRET",
+      "SEARCH_API_KEY"
+    ]
+  },
+  {
+    "id": "19",
+    "tier": "pro",
+    "vertical": "B2B Sales & CRM",
+    "slug": "agency-client-onboarding-provisioning",
+    "title": "Signed Contract Webhook -> Notion Portal & Drive Provisioning",
+    "summary": "Orchestrates Notion client hub creation, Postgres project seed, kickoff Slack channel notice, and welcome draft on closed-won webhook.",
+    "fileName": "19-agency-client-onboarding-provisioning.json",
+    "relPath": "workflows/pro/19-agency-client-onboarding-provisioning.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "NOTION_TOKEN",
+      "PORTAL_API_KEY"
+    ]
+  },
+  {
+    "id": "20",
+    "tier": "pro",
+    "vertical": "B2B Sales & CRM",
+    "slug": "rfp-job-board-keyword-radar",
+    "title": "High-Intent Niche Job & Contract Feed Filter",
+    "summary": "Polls RSS/JSON job & RFP feeds every 2 hours, deduplicates seen IDs in Postgres, scores technical match with AI, and sends Telegram alerts.",
+    "fileName": "20-rfp-job-board-keyword-radar.json",
+    "relPath": "workflows/pro/20-rfp-job-board-keyword-radar.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "FEED_ENDPOINT_URL",
+      "TELEGRAM_RADAR_CHAT"
+    ]
+  },
+  {
+    "id": "21",
+    "tier": "pro",
+    "vertical": "Content & Growth",
+    "slug": "youtube-competitor-breakout-tracker",
+    "title": "YouTube Channel Outlier Video & Hook Analyzer",
+    "summary": "Polls niche channel feeds weekly, calculates views-to-subscribers outlier ratio in Code node, extracts hook angle, and archives to Airtable.",
+    "fileName": "21-youtube-competitor-breakout-tracker.json",
+    "relPath": "workflows/pro/21-youtube-competitor-breakout-tracker.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "YOUTUBE_API_KEY",
+      "AIRTABLE_BASE_ID"
+    ]
+  },
+  {
+    "id": "22",
+    "tier": "pro",
+    "vertical": "Content & Growth",
+    "slug": "changelog-release-to-social-bundle",
+    "title": "GitHub Release Webhook -> Docs Update, Newsletter & Social Copy",
+    "summary": "Transforms shipped PR titles into user-facing release notes, Discord dev update, and email draft without exposing internal jargon.",
+    "fileName": "22-changelog-release-to-social-bundle.json",
+    "relPath": "workflows/pro/22-changelog-release-to-social-bundle.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "DISCORD_WEBHOOK_KEY",
+      "OPENAI_API_KEY"
+    ]
+  },
+  {
+    "id": "23",
+    "tier": "pro",
+    "vertical": "Content & Growth",
+    "slug": "podcast-transcript-repurposing-engine",
+    "title": "Long-Form Transcript -> LinkedIn Carousel, Clips & Newsletter",
+    "summary": "Processes uploaded transcript webhook, splits key insights via Code node, produces platform-native formats, and logs assets in Notion.",
+    "fileName": "23-podcast-transcript-repurposing-engine.json",
+    "relPath": "workflows/pro/23-podcast-transcript-repurposing-engine.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "OPENAI_API_KEY",
+      "NOTION_CONTENT_DB"
+    ]
+  },
+  {
+    "id": "24",
+    "tier": "pro",
+    "vertical": "Content & Growth",
+    "slug": "seo-broken-link-sitemap-monitor",
+    "title": "Weekly Sitemap Crawl & 404/Redirect Regression Alerter",
+    "summary": "Fetches XML sitemap, batches HTTP HEAD checks with retry, filters non-200 status codes, and posts fix ticket list to Slack.",
+    "fileName": "24-seo-broken-link-sitemap-monitor.json",
+    "relPath": "workflows/pro/24-seo-broken-link-sitemap-monitor.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "SITE_SITEMAP_URL",
+      "SLACK_SEO_CHANNEL"
+    ]
+  },
+  {
+    "id": "25",
+    "tier": "pro",
+    "vertical": "Content & Growth",
+    "slug": "newsletter-bounce-list-hygiene",
+    "title": "Email Bounce Webhook -> CRM Suppression & Sheet Audit",
+    "summary": "Catches hard bounce webhooks, marks contacts do-not-email in HubSpot, and archives bounce diagnostics in Google Sheets.",
+    "fileName": "25-newsletter-bounce-list-hygiene.json",
+    "relPath": "workflows/pro/25-newsletter-bounce-list-hygiene.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "ESP_WEBHOOK_SECRET",
+      "HYGIENE_SHEET_ID"
+    ]
+  },
+  {
+    "id": "26",
+    "tier": "pro",
+    "vertical": "Finance & Compliance",
+    "slug": "gmail-pdf-invoice-ocr-ledger",
+    "title": "Gmail PDF Invoice Extractor -> Structured JSON & Accounting Sheet",
+    "summary": "Triggers on Gmail invoice attachments, extracts text natively with Extract from File, parses vendor/VAT/IBAN JSON, and appends ledger row.",
+    "fileName": "26-gmail-pdf-invoice-ocr-ledger.json",
+    "relPath": "workflows/pro/26-gmail-pdf-invoice-ocr-ledger.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "OPENAI_API_KEY",
+      "ACCOUNTING_SHEET_ID"
+    ]
+  },
+  {
+    "id": "27",
+    "tier": "pro",
+    "vertical": "Finance & Compliance",
+    "slug": "eu-eaa-accessibility-site-watcher",
+    "title": "Multi-Store Accessibility & Missing-Alt Regression Watcher",
+    "summary": "Periodically audits key storefront URLs for missing aria-labels, alt tags, and heading jumps, logging defects into Airtable.",
+    "fileName": "27-eu-eaa-accessibility-site-watcher.json",
+    "relPath": "workflows/pro/27-eu-eaa-accessibility-site-watcher.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "AUDIT_TARGET_URLS",
+      "AIRTABLE_BASE_ID"
+    ]
+  },
+  {
+    "id": "28",
+    "tier": "pro",
+    "vertical": "Finance & Compliance",
+    "slug": "saas-vendor-renewal-cost-alerter",
+    "title": "30-Day SaaS Contract Renewal & Seat-Waste Alert",
+    "summary": "Scans contract table in Postgres every Monday, checks unused seats via API, calculates annual savings, and messages Slack finance.",
+    "fileName": "28-saas-vendor-renewal-cost-alerter.json",
+    "relPath": "workflows/pro/28-saas-vendor-renewal-cost-alerter.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "SAAS_ADMIN_KEY",
+      "SLACK_FINANCE_CHANNEL"
+    ]
+  },
+  {
+    "id": "29",
+    "tier": "pro",
+    "vertical": "DevOps & Monitoring",
+    "slug": "ssl-cert-api-uptime-circuit-alert",
+    "title": "API Latency Spike & SSL Expiry 14-Day Guard",
+    "summary": "Probes critical production health endpoints every 15 minutes, verifies response latency < 1200ms, and escalates outages via Telegram.",
+    "fileName": "29-ssl-cert-api-uptime-circuit-alert.json",
+    "relPath": "workflows/pro/29-ssl-cert-api-uptime-circuit-alert.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "PROD_HEALTH_URL",
+      "TELEGRAM_ONCALL_CHAT"
+    ]
+  },
+  {
+    "id": "30",
+    "tier": "pro",
+    "vertical": "DevOps & Monitoring",
+    "slug": "postgres-slow-query-pr-digest",
+    "title": "Daily Postgres Slow Query & Table Bloat Digest",
+    "summary": "Queries pg_stat_statements metrics via HTTP/DB bridge, identifies top 5 unindexed queries with AI index advice, and saves report in Notion.",
+    "fileName": "30-postgres-slow-query-pr-digest.json",
+    "relPath": "workflows/pro/30-postgres-slow-query-pr-digest.json",
+    "nodeCount": 9,
+    "edgeCount": 7,
+    "healthScore": 100,
+    "envVars": [
+      "DB_METRICS_TOKEN",
+      "NOTION_ENG_DB"
+    ]
+  }
+]
