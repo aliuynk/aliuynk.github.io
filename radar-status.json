@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-24T15:12:56.364Z",
-  "daysUntilGoogleCseShutdown": 8,
+  "updatedAt": "2026-12-28T18:17:44.445Z",
+  "daysUntilGoogleCseShutdown": 4,
   "activeOfficialMcpServers": [
     "io.github.aliuynk/agentshield-mcp",
     "io.github.aliuynk/customsearch-migration-mcp",
